@@ -46,6 +46,17 @@ public class Samochod {
             }
         }
     }
+    public double getAktPredkosc() {
+        if (!stanWlaczenia || silnik == null || skrzynia == null || skrzynia.getAktBieg() == 0) {
+            return 0.0;
+        }
+        if (skrzynia.getSprzeglo() != null && skrzynia.getSprzeglo().isStanSprzegla()) {
+            return 0.0;
+        }
+        double A = 0.01;
+        double predkosc = A * silnik.getObroty() * skrzynia.getAktPrzelozenie();
+        return Math.min(predkosc, predkoscMax);
+    }
 
 
     public Pozycja getAktPozycja() {

@@ -14,6 +14,9 @@ public class SkrzyniaBiegow extends Komponent {
         this.sprzeglo = sprzeglo;
     }
     public void zwiekszBieg() {
+        if(sprzeglo==null||!sprzeglo.isStanSprzegla()){
+            throw new IllegalStateException("Wcisnij sprzeglo");
+        }
         if (aktualnyBieg < iloscBiegow) {
             aktualnyBieg++;
             aktualnePrzelozenie = aktualnyBieg * 0.6;
@@ -21,6 +24,9 @@ public class SkrzyniaBiegow extends Komponent {
     }
 
     public void zmniejszBieg() {
+        if(sprzeglo==null||!sprzeglo.isStanSprzegla()){
+            throw new IllegalStateException("Wcisnij sprzeglo");
+        }
         if (aktualnyBieg > 0) {
             aktualnyBieg--;
             aktualnePrzelozenie = aktualnyBieg == 0 ? 0.0 : aktualnyBieg * 0.6;
