@@ -40,9 +40,15 @@ public class Samochod {
         if (silnik != null) {
             silnik.zatrzymaj();
         }
-        if (skrzynia != null) {
-            while (skrzynia.getAktBieg() > 0) {
-                skrzynia.zmniejszBieg();
+        if (skrzynia != null && skrzynia.getSprzeglo() != null) {
+            try {
+                skrzynia.getSprzeglo().wcisnij();
+                while (skrzynia.getAktBieg() > 0) {
+                    skrzynia.zmniejszBieg();
+                }
+                skrzynia.getSprzeglo().zwolnij();
+            } catch (BrakSprzeglaWyjatek e) {
+                e.printStackTrace();
             }
         }
     }
@@ -78,9 +84,9 @@ public class Samochod {
         return skrzynia;
     }
 
-
-
-
-
-
+    @Override
+    public String toString() {
+        return model + " (" + nrRejestracyjny + ")";
+    }
 }
+

@@ -15,11 +15,11 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
+<BorderPane fx:controller="agh.po.symulatorgui.SamochodController"
+            xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             prefWidth="1000" prefHeight="650">
 
-    <!-- LEWY PANEL: Zwijane sekcje podzespołów wewnątrz ScrollPane -->
     <left>
         <ScrollPane fitToWidth="true" prefWidth="280">
             <content>
@@ -46,8 +46,8 @@
                                     <TextField fx:id="predkoscTextField" editable="false" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                                 </GridPane>
                                 <HBox spacing="8">
-                                    <Button fx:id="wlaczButton" text="Włącz"/>
-                                    <Button fx:id="wylaczButton" text="Wyłącz"/>
+                                    <Button fx:id="wlaczButton" text="Włącz" onAction="#onWlaczButton"/>
+                                    <Button fx:id="wylaczButton" text="Wyłącz" onAction="#onWylaczButton"/>
                                 </HBox>
                             </VBox>
                         </content>
@@ -71,8 +71,8 @@
                                     <TextField fx:id="biegTextField" editable="false" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                                 </GridPane>
                                 <HBox spacing="8">
-                                    <Button fx:id="zwiekszBiegButton" text="Zwiększ bieg"/>
-                                    <Button fx:id="zmniejszBiegButton" text="Zmniejsz bieg"/>
+                                    <Button fx:id="zwiekszBiegButton" text="Zwiększ bieg" onAction="#onZwiekszBiegButton"/>
+                                    <Button fx:id="zmniejszBiegButton" text="Zmniejsz bieg" onAction="#onZmniejszBiegButton"/>
                                 </HBox>
                             </VBox>
                         </content>
@@ -96,8 +96,8 @@
                                     <TextField fx:id="obrotyTextField" editable="false" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                                 </GridPane>
                                 <HBox spacing="8">
-                                    <Button fx:id="dodajGazuButton" text="Dodaj gazu"/>
-                                    <Button fx:id="ujmijGazuButton" text="Ujmij gazu"/>
+                                    <Button fx:id="dodajGazuButton" text="Dodaj gazu" onAction="#onDodajGazuButton"/>
+                                    <Button fx:id="ujmijGazuButton" text="Ujmij gazu" onAction="#onUjmijGazuButton"/>
                                 </HBox>
                             </VBox>
                         </content>
@@ -118,11 +118,12 @@
                                     <TextField fx:id="sprzegloWagaTextField" editable="false" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
                                     <Label text="Stan:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                                    <TextField fx:id="stanSprzeglaTextField" editable="false" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                    <TextField fx:id="stanSprzeglaTextField" editable="false" GridPane.rowIndex="3"
+                                               GridPane.columnIndex="1"/>
                                 </GridPane>
                                 <HBox spacing="8">
-                                    <Button fx:id="nacisnijSprzegloButton" text="Naciśnij"/>
-                                    <Button fx:id="zwolnijSprzegloButton" text="Zwolnij"/>
+                                    <Button fx:id="nacisnijSprzegloButton" text="Naciśnij" onAction="#onNacisnijSprzegloButton"/>
+                                    <Button fx:id="zwolnijSprzegloButton" text="Zwolnij" onAction="#onZwolnijSprzegloButton"/>
                                 </HBox>
                             </VBox>
                         </content>
@@ -133,7 +134,6 @@
         </ScrollPane>
     </left>
 
-    <!-- ŚRODEK: Pasek wyboru auta + zielona mapa z ikoną -->
     <center>
         <VBox spacing="8">
             <padding>
@@ -144,10 +144,10 @@
                 <Label text="Samochód:"/>
                 <ComboBox fx:id="carComboBox" prefWidth="180"/>
                 <Button fx:id="dodajNowyButton" text="Dodaj nowy"/>
-                <Button fx:id="usunButton" text="Usuń"/>
+                <Button fx:id="usunButton" text="Usuń" onAction="#onUsunButton"/>
             </HBox>
 
-            <Pane fx:id="mapaPane" style="-fx-background-color: #E58B9E;" VBox.vgrow="ALWAYS">
+            <Pane fx:id="mapaPane" style="-fx-background-color: #DF829B;" VBox.vgrow="ALWAYS">
                 <children>
                     <Label text="Mapa" layoutX="10" layoutY="10"/>
                     <ImageView fx:id="carImageView" fitWidth="40" fitHeight="28"
